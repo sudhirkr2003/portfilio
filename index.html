@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO & Social Meta Tags -->
+  <title>Sudhir Kumar | Software Engineer &amp; Java Full Stack Developer</title>
+  <meta name="title" content="Sudhir Kumar | Software Engineer &amp; Java Full Stack Developer" />
+  <meta name="description" content="Portfolio of Sudhir Kumar — Software Engineer (B.Tech CSE 2025). 2 Internships at KodNest &amp; Infosys Springboard. Specializing in Spring Boot, Spring Security, JWT, MySQL, Hibernate, Docker &amp; React.js." />
+  <meta name="keywords" content="Sudhir Kumar, Java Full Stack Developer, Software Engineer, Spring Boot, Spring Security, JWT, Hibernate, MySQL, Docker, React.js, Bengaluru, Infosys Springboard, KodNest, CivicPulse Nexus, SecureShare" />
+  <meta name="author" content="Sudhir Kumar" />
+  <meta name="theme-color" content="#07080e" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sudhirkr2003.github.io/portfolio/" />
+  <meta property="og:title" content="Sudhir Kumar | Software Engineer &amp; Java Full Stack Developer" />
+  <meta property="og:description" content="Software Engineer with two internships (KodNest &amp; Infosys Springboard). Building scalable enterprise backend systems &amp; full-stack web applications." />
+  <meta property="og:image" content="https://lh3.googleusercontent.com/pw/AP1GczN5MI7NGG5ZpIbPYDUeMCDQyMwi076GONt2zrSkZEnLraNv26h-FNlJktb5_0ylmwlLg-TRMC6X2FN8QQjwD6LCNm3kx6aOZ4fJaAkF1-8AvIb0bo1P8OnF8rAu5az511uDGUiKUWG6chz_kdXu6aBS=w873-h873-s-no-gm" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/8853/8853008.png" />
+
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Master Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="violet">
+
+  <!-- Interactive Background Canvas (Stars & Network Mesh) -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Reading Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- Floating Toast Notification System -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="header" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand" aria-label="Sudhir Kumar - Home">
+        <span class="brand-code">&lt;</span>
+        <span class="brand-name">Sudhir</span>
+        <span class="brand-accent">.dev</span>
+        <span class="brand-code">/&gt;</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#architecture" class="nav-link">Architecture</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="https://drive.google.com/file/d/1osNqcXY--9snP4VKSPOhb7WW_usSsaVd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="nav-link" title="Open Resume on Google Drive">Resume ↗</a></li>
+          <li><a href="#contact" class="nav-link nav-link-btn">Contact Me</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="nav-controls">
+        <!-- Palette Switcher -->
+        <div class="theme-dropdown">
+          <button class="ctrl-btn" id="theme-btn" title="Change Theme Accent" aria-label="Theme Color Switcher">
+            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0 0 14v6a10 10 0 0 0 0-20z"/></svg>
+            <span class="theme-dot" id="theme-dot-indicator"></span>
+          </button>
+          <div class="theme-palette" id="theme-palette">
+            <button class="theme-opt active" data-color="violet" title="Cyber Violet"><span class="opt-color violet"></span> Violet</button>
+            <button class="theme-opt" data-color="cyan" title="Electric Cyan"><span class="opt-color cyan"></span> Cyan</button>
+            <button class="theme-opt" data-color="emerald" title="Matrix Emerald"><span class="opt-color emerald"></span> Emerald</button>
+          </div>
+        </div>
+
+        <!-- Terminal Quick Toggle -->
+        <button class="ctrl-btn" id="terminal-toggle-btn" title="Toggle Developer Terminal [T]" aria-label="Toggle Terminal">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        </button>
+
+        <!-- Sound FX Toggle -->
+        <button class="ctrl-btn" id="sound-btn" title="Toggle Sound FX" aria-label="Toggle Sound Effects">
+          <svg class="icon sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <svg class="icon sound-off hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-container">
+        
+        <!-- Left Hero Content -->
+        <div class="hero-content">
+          <!-- Availability Badge -->
+          <div class="badge-wrapper">
+            <div class="status-pill">
+              <span class="pulsing-dot"></span>
+              <span class="status-text">Open to Full-Time Roles · Open to Relocate PAN India &amp; Remote · Bangalore Base</span>
+              <span class="live-clock" id="live-clock">IST</span>
+            </div>
+          </div>
+
+          <!-- Main Hero Heading -->
+          <h1 class="hero-title">
+            <span class="greeting">Hi, I'm</span>
+            <span class="name-gradient">Sudhir Kumar</span>
+          </h1>
+
+          <!-- Dynamic Role Typewriter -->
+          <div class="typewriter-box">
+            <span class="role-prefix">&gt; </span>
+            <span class="typewriter-text" id="typewriter">Software Engineer &amp; Full Stack Developer</span>
+            <span class="typewriter-cursor">|</span>
+          </div>
+
+          <!-- Pitch Summary -->
+          <p class="hero-bio">
+            Software Engineer (B.Tech CSE 2025) with <strong>two completed internships</strong> at <strong>KodNest Technology</strong> and <strong>Infosys Springboard</strong>. Architected 3+ production-ready full-stack projects specializing in <strong>Java</strong>, <strong>Spring Boot</strong>, <strong>Spring Security (JWT)</strong>, <strong>MySQL</strong>, <strong>Docker</strong>, and <strong>React.js</strong>.
+          </p>
+
+          <!-- Core Action Buttons -->
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Featured Work</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+
+            <a href="https://drive.google.com/file/d/1osNqcXY--9snP4VKSPOhb7WW_usSsaVd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-glass" id="open-resume-btn" title="Open Sudhir Kumar's Verified Resume on Google Drive">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>View Verified Resume</span>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" style="opacity: 0.7; margin-left: -2px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+              <span>Let's Talk</span>
+            </a>
+          </div>
+
+          <!-- Social Quick Links -->
+          <div class="social-bar">
+            <a href="https://github.com/sudhirkr2003" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub /sudhirkr2003">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/sudhir-kumar-dev" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn /sudhir-kumar-dev">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <button class="social-icon copy-btn" data-copy="sudhirkumar7762020308@gmail.com" title="Copy Email">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </button>
+            <button class="social-icon copy-btn" data-copy="+917762020308" title="Copy Phone Number">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+            <span class="social-divider"></span>
+            <span class="social-note">Immediate Joiner</span>
+          </div>
+
+          <!-- Hero Metrics Strip -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number">2</div>
+              <div class="stat-label">Internships (KodNest &amp; Infosys)</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">3+</div>
+              <div class="stat-label">Full Stack Production Apps</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">7.74</div>
+              <div class="stat-label">B.Tech CGPA (TIT&amp;S Bhopal)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Interactive Showcase -->
+        <div class="hero-visual">
+          <div class="profile-card-3d" id="profile-card">
+            <div class="card-glow-bg"></div>
+            
+            <!-- Circular Avatar Frame with Glow Halo & Recruiter Badge -->
+            <div class="avatar-ring-container" id="avatar-ring-container" title="Click to view Recruiter Quick Summary">
+              <div class="avatar-ring-spin"></div>
+              <div class="avatar-ring">
+                <img 
+                  src="profile.jpg" 
+                  alt="Sudhir Kumar - Software Engineer &amp; Full Stack Developer" 
+                  class="profile-img"
+                  id="profile-img"
+                  loading="eager"
+                  onerror="this.onerror=null; this.src='https://avatars.githubusercontent.com/u/153709542?v=4';"
+                />
+                <div class="avatar-click-hint">
+                  <span>⚡ Recruiter Card</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Interactive Tech Badges -->
+            <div class="floating-badge badge-top-left" data-tilt title="Java 17+ &amp; Spring Boot 3">
+              <span class="badge-icon">☕</span>
+              <div class="badge-text">
+                <span class="badge-title">Spring Boot 3</span>
+                <span class="badge-sub">Enterprise Backend</span>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-top-right" data-tilt title="5-Tier Role-Based Access Control">
+              <span class="badge-icon">🛡️</span>
+              <div class="badge-text">
+                <span class="badge-title">Spring Security</span>
+                <span class="badge-sub">JWT &amp; 5-Tier RBAC</span>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-bottom-left" data-tilt title="Containerized Cloud Deployment">
+              <span class="badge-icon">🐳</span>
+              <div class="badge-text">
+                <span class="badge-title">Docker &amp; Cloud</span>
+                <span class="badge-sub">Render &amp; Aiven MySQL</span>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-bottom-right" data-tilt title="React Component Architecture">
+              <span class="badge-icon">⚛️</span>
+              <div class="badge-text">
+                <span class="badge-title">React.js &amp; Vite</span>
+                <span class="badge-sub">Modern UI / CSS Grid</span>
+              </div>
+            </div>
+
+            <!-- Interactive Mode Toggle (Live Code vs Recruiter Snapshot) -->
+            <div class="avatar-view-toggle">
+              <button class="view-toggle-btn active" id="btn-view-recruiter" data-view="recruiter">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>Recruiter Snapshot</span>
+              </button>
+              <button class="view-toggle-btn" id="btn-view-code" data-view="code">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>Live Code Preview</span>
+              </button>
+            </div>
+
+            <!-- VIEW 1: Live Code Snippet Box (with 3 Interactive Tabs) -->
+            <div class="live-code-snippet hidden" id="live-code-snippet-box">
+              <div class="snippet-header">
+                <div class="dots">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <div class="snippet-tabs">
+                  <button class="code-tab active" data-file="security">SecurityConfig.java</button>
+                  <button class="code-tab" data-file="controller">GrievanceController.java</button>
+                  <button class="code-tab" data-file="service">VolunteerService.java</button>
+                </div>
+              </div>
+
+              <!-- Code Tab 1: Security -->
+              <pre class="snippet-code code-panel active" id="code-security"><code><span class="code-kw">@Bean</span>
+<span class="code-kw">public</span> SecurityFilterChain filterChain(HttpSecurity http) {
+  <span class="code-kw">return</span> http.csrf().disable()
+    .authorizeHttpRequests(auth -&gt; auth
+      .requestMatchers(<span class="code-str">"/api/auth/**"</span>).permitAll()
+      .requestMatchers(<span class="code-str">"/api/admin/**"</span>).hasRole(<span class="code-str">"ADMIN"</span>)
+      .requestMatchers(<span class="code-str">"/api/officer/**"</span>).hasRole(<span class="code-str">"OFFICER"</span>)
+      .anyRequest().authenticated())
+    .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.<span class="code-kw">class</span>)
+    .build();
+}</code></pre>
+
+              <!-- Code Tab 2: Controller -->
+              <pre class="snippet-code code-panel" id="code-controller"><code><span class="code-kw">@RestController</span>
+<span class="code-kw">@RequestMapping</span>(<span class="code-str">"/api/v1/grievances"</span>)
+<span class="code-kw">public class</span> <span class="code-cls">GrievanceController</span> {
+  <span class="code-kw">@PostMapping</span>
+  <span class="code-kw">public</span> ResponseEntity&lt;GrievanceResponse&gt; create(
+      <span class="code-kw">@Valid @RequestBody</span> GrievanceDTO dto,
+      <span class="code-kw">@AuthenticationPrincipal</span> UserPrincipal user) {
+    <span class="code-kw">return</span> ResponseEntity.status(HttpStatus.CREATED)
+      .body(service.registerGrievance(dto, user.getId()));
+  }
+}</code></pre>
+
+              <!-- Code Tab 3: Service & JPA -->
+              <pre class="snippet-code code-panel" id="code-service"><code><span class="code-kw">@Service</span>
+<span class="code-kw">public class</span> <span class="code-cls">VolunteerService</span> {
+  <span class="code-kw">@Transactional</span>
+  <span class="code-kw">public</span> VolunteerResponse register(VolunteerDTO dto) {
+    Volunteer volunteer = repository.save(mapper.toEntity(dto));
+    auditLogger.log(<span class="code-str">"VOLUNTEER_REGISTERED"</span>, volunteer.getId());
+    <span class="code-kw">return new</span> VolunteerResponse(volunteer);
+  }
+}</code></pre>
+            </div>
+
+            <!-- VIEW 2: Recruiter Quick Snapshot Box -->
+            <div class="recruiter-quick-card" id="recruiter-quick-card">
+              <div class="rq-header">
+                <span class="rq-status-pill">● Immediate Joiner (0-Day Notice)</span>
+                <span class="rq-loc">📍 Open to Relocate PAN India &amp; Remote</span>
+              </div>
+              <div class="rq-grid">
+                <div class="rq-item">
+                  <span class="rq-k">Education:</span>
+                  <span class="rq-v">B.Tech CSE (AI &amp; ML) · 7.74 CGPA (2025)</span>
+                </div>
+                <div class="rq-item">
+                  <span class="rq-k">Internships:</span>
+                  <span class="rq-v">2 Completed (KodNest Tech &amp; Infosys Springboard)</span>
+                </div>
+                <div class="rq-item">
+                  <span class="rq-k">Core Stack:</span>
+                  <span class="rq-v">Java, Spring Boot, MySQL, Spring Security, JWT, Docker, React</span>
+                </div>
+                <div class="rq-item">
+                  <span class="rq-k">Direct Contact:</span>
+                  <span class="rq-v">+91-7762020308 | sudhirkumar7762020308@gmail.com</span>
+                </div>
+              </div>
+              <div class="rq-actions">
+                <a href="tel:+917762020308" class="btn btn-sm btn-primary">📞 Call Now</a>
+                <a href="mailto:sudhirkumar7762020308@gmail.com" class="btn btn-sm btn-outline">📧 Send Email</a>
+                <a href="https://drive.google.com/file/d/1osNqcXY--9snP4VKSPOhb7WW_usSsaVd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass" id="rq-view-resume">📄 Full Resume (Drive) ↗</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== DEVELOPER CLI TERMINAL ==================== -->
+    <section class="terminal-drawer" id="terminal-drawer">
+      <div class="container">
+        <div class="terminal-window">
+          <div class="terminal-bar">
+            <div class="terminal-dots">
+              <span class="dot dot-red" id="term-close-btn" title="Close Terminal"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <div class="terminal-title">sudhir@bangalore-dev-box: ~/portfolio (zsh)</div>
+            <div class="terminal-hints">Press [ESC] to collapse</div>
+          </div>
+          
+          <div class="terminal-body" id="terminal-output">
+            <div class="term-line banner">
+              =======================================================<br/>
+              🚀 Sudhir Kumar's Interactive Developer CLI<br/>
+              Software Engineer | Spring Boot | Security | React<br/>
+              Type <span class="term-accent">'help'</span> or click the command chips below.<br/>
+              =======================================================
+            </div>
+          </div>
+
+          <!-- Command Chips -->
+          <div class="terminal-chips">
+            <button class="chip-cmd" data-cmd="skills">skills</button>
+            <button class="chip-cmd" data-cmd="projects">projects</button>
+            <button class="chip-cmd" data-cmd="experience">experience</button>
+            <button class="chip-cmd" data-cmd="education">education</button>
+            <button class="chip-cmd" data-cmd="certifications">certifications</button>
+            <button class="chip-cmd" data-cmd="contact">contact</button>
+            <button class="chip-cmd" data-cmd="hire">hire</button>
+            <button class="chip-cmd" data-cmd="clear">clear</button>
+          </div>
+
+          <!-- Command Input -->
+          <form class="terminal-input-row" id="terminal-form">
+            <span class="term-prompt">sudhir@dev:~$</span>
+            <input type="text" id="terminal-input" class="term-input" placeholder="Type a command (try: 'skills', 'projects', 'hire')..." autocomplete="off" />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>Profile &amp; Background</span>
+          </div>
+          <h2 class="section-title">Engineering High-Impact Systems with <span>Clean Code</span></h2>
+          <p class="section-sub">Combining solid theoretical fundamentals with battle-tested enterprise internship experience.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Text Story -->
+          <div class="about-story glass-card">
+            <h3 class="story-heading">Software Engineer · Bangalore (Open to Relocate PAN India &amp; Remote)</h3>
+            <p>
+              I am a <strong>Software Engineer (B.Tech CSE, 2025)</strong> with comprehensive training and two internships spanning full-stack development, distributed architectures, and municipal civic tech.
+            </p>
+            <p>
+              At <strong>KodNest Technology, Bangalore</strong>, I spent 9 months developing production-style RESTful APIs in Java, Spring Boot, and Hibernate, executing complex MySQL query optimization and integrating responsive React.js frontends with CSS Grid.
+            </p>
+            <p>
+              During my <strong>Infosys Springboard Virtual Internship 7.0</strong>, I engineered <strong>CivicPulse Nexus</strong>, a live municipal governance platform with a 5-tier role-based access control system (Municipal Admin, Department Head, Compliance Auditor, Field Officer, Citizen) secured via stateless JWT, deployed with Docker on Render and Aiven MySQL.
+            </p>
+            <p>
+              I have a strong grasp of <strong>Data Structures &amp; Algorithms</strong>, <strong>OOP</strong>, <strong>multithreading</strong>, and <strong>database normalization</strong>, with hands-on proficiency in Linux, Git, Maven, Docker, and Jira in collaborative Agile sprints.
+            </p>
+            <div class="about-badges">
+              <span class="story-tag">⚡ Immediate Joiner</span>
+              <span class="story-tag">🔒 Spring Security &amp; JWT</span>
+              <span class="story-tag">🐬 MySQL Schema &amp; Indexing</span>
+              <span class="story-tag">🐳 Docker &amp; Cloud Ready</span>
+            </div>
+          </div>
+
+          <!-- 4 Core Engineering Pillars -->
+          <div class="pillars-grid">
+            <div class="pillar-card glass-card">
+              <div class="pillar-icon">🏛️</div>
+              <h4 class="pillar-title">Backend Architecture</h4>
+              <p class="pillar-desc">
+                Clean MVC &amp; Layered design using Spring Boot 3, Spring Data JPA, Hibernate, and standardized REST API response wrappers.
+              </p>
+            </div>
+
+            <div class="pillar-card glass-card">
+              <div class="pillar-icon">🔐</div>
+              <h4 class="pillar-title">5-Tier RBAC &amp; Security</h4>
+              <p class="pillar-desc">
+                Architecting granular permission models, stateless JWT token filters, BCrypt password hashing, and endpoint isolation with Spring Security.
+              </p>
+            </div>
+
+            <div class="pillar-card glass-card">
+              <div class="pillar-icon">🗄️</div>
+              <h4 class="pillar-title">Database Engineering</h4>
+              <p class="pillar-desc">
+                Relational schema normalization, composite indexing, and ORM tuning that optimized query execution and eliminated data redundancy.
+              </p>
+            </div>
+
+            <div class="pillar-card glass-card">
+              <div class="pillar-icon">🚀</div>
+              <h4 class="pillar-title">DevOps &amp; Delivery</h4>
+              <p class="pillar-desc">
+                Dockerized container deployments, Linux environments, Postman automated test suites, Git branching, Maven builds, and Jira sprint delivery.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL SKILLS MATRIX ==================== -->
+    <section class="section section-dark" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>Comprehensive Skillset</span>
+          </div>
+          <h2 class="section-title">Technical <span>Skills &amp; Toolkit</span></h2>
+          <p class="section-sub">Verified skills directly aligned with modern software engineering requirements.</p>
+        </div>
+
+        <!-- Skill Filter Tabs -->
+        <div class="filter-bar">
+          <button class="filter-tab active" data-filter="all">All Skills</button>
+          <button class="filter-tab" data-filter="backend">Backend &amp; Security</button>
+          <button class="filter-tab" data-filter="languages">Programming Languages</button>
+          <button class="filter-tab" data-filter="database">Databases &amp; Caching</button>
+          <button class="filter-tab" data-filter="frontend">Frontend &amp; UI</button>
+          <button class="filter-tab" data-filter="devops">DevOps &amp; Tools</button>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="skills-grid" id="skills-grid">
+
+          <!-- Languages -->
+          <div class="skill-card glass-card" data-category="languages">
+            <div class="skill-head">
+              <div class="skill-icon-wrap java-color">☕</div>
+              <div class="skill-info">
+                <span class="skill-name">Java</span>
+                <span class="skill-level">Core &amp; Advanced, Collections, Multithreading, Streams</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 95%;"></div></div>
+          </div>
+
+          <div class="skill-card glass-card" data-category="languages">
+            <div class="skill-head">
+              <div class="skill-icon-wrap dsa-color">⚡</div>
+              <div class="skill-info">
+                <span class="skill-name">Data Structures &amp; Algorithms (DSA)</span>
+                <span class="skill-level">Infosys Certified, Collections, Dynamic Programming, Trees</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 90%;"></div></div>
+          </div>
+
+          <div class="skill-card glass-card" data-category="languages">
+            <div class="skill-head">
+              <div class="skill-icon-wrap python-color">🐍</div>
+              <div class="skill-info">
+                <span class="skill-name">Python</span>
+                <span class="skill-level">Scripting, ML Algorithms, Data Structures</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 82%;"></div></div>
+          </div>
+
+          <!-- Backend & Security -->
+          <div class="skill-card glass-card" data-category="backend">
+            <div class="skill-head">
+              <div class="skill-icon-wrap spring-color">🍃</div>
+              <div class="skill-info">
+                <span class="skill-name">Spring Boot &amp; Spring Data JPA</span>
+                <span class="skill-level">RESTful APIs, MVC, Entity Relations, Transactions</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 92%;"></div></div>
+          </div>
+
+          <div class="skill-card glass-card" data-category="backend">
+            <div class="skill-head">
+              <div class="skill-icon-wrap security-color">🛡️</div>
+              <div class="skill-info">
+                <span class="skill-name">Spring Security &amp; JWT</span>
+                <span class="skill-level">Stateless Auth, 5-Tier RBAC, Security Filter Chains</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 92%;"></div></div>
+          </div>
+
+          <div class="skill-card glass-card" data-category="backend">
+            <div class="skill-head">
+              <div class="skill-icon-wrap orm-color">📦</div>
+              <div class="skill-info">
+                <span class="skill-name">Hibernate (JPA) &amp; JDBC</span>
+                <span class="skill-level">ORM Mapping, JPQL, PreparedStatements, Connection Pools</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 88%;"></div></div>
+          </div>
+
+          <div class="skill-card glass-card" data-category="backend">
+            <div class="skill-head">
+              <div class="skill-icon-wrap api-color">⚡</div>
+              <div class="skill-info">
+                <span class="skill-name">RESTful APIs &amp; DTO Pattern</span>
+                <span class="skill-level">CRUD, Exception Handlers, JSON Contracts, HTTP Status</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 94%;"></div></div>
+          </div>
+
+          <div class="skill-card glass-card" data-category="backend">
+            <div class="skill-head">
+              <div class="skill-icon-wrap mvc-color">🏛️</div>
+              <div class="skill-info">
+                <span class="skill-name">MVC &amp; Layered Architecture</span>
+                <span class="skill-level">Decoupled Services, DTO Pattern, Separation of Concerns</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 92%;"></div></div>
+          </div>
+
+          <!-- Databases -->
+          <div class="skill-card glass-card" data-category="database">
+            <div class="skill-head">
+              <div class="skill-icon-wrap mysql-color">🐬</div>
+              <div class="skill-info">
+                <span class="skill-name">MySQL, SQL &amp; RDBMS</span>
+                <span class="skill-level">Schema Normalization, Composite Indexing, Query Tuning</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 90%;"></div></div>
+          </div>
+
+          <div class="skill-card glass-card" data-category="database">
+            <div class="skill-head">
+              <div class="skill-icon-wrap cloud-color">☁️</div>
+              <div class="skill-info">
+                <span class="skill-name">Aiven Cloud MySQL</span>
+                <span class="skill-level">Managed Cloud Database Deployment &amp; SSL Connectivity</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 86%;"></div></div>
+          </div>
+
+          <!-- Frontend -->
+          <div class="skill-card glass-card" data-category="frontend">
+            <div class="skill-head">
+              <div class="skill-icon-wrap react-color">⚛️</div>
+              <div class="skill-info">
+                <span class="skill-name">React.js &amp; Vite</span>
+                <span class="skill-level">Hooks, Component State, Axios Interceptors, Modular UI</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 88%;"></div></div>
+          </div>
+
+          <div class="skill-card glass-card" data-category="frontend">
+            <div class="skill-head">
+              <div class="skill-icon-wrap web-color">🎨</div>
+              <div class="skill-info">
+                <span class="skill-name">HTML5, CSS3 &amp; CSS Grid</span>
+                <span class="skill-level">Responsive Layouts, Flexbox, Accessible UX, Modern Styling</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 90%;"></div></div>
+          </div>
+
+          <!-- DevOps & Tools -->
+          <div class="skill-card glass-card" data-category="devops">
+            <div class="skill-head">
+              <div class="skill-icon-wrap docker-color">🐳</div>
+              <div class="skill-info">
+                <span class="skill-name">Docker</span>
+                <span class="skill-level">Containerization, Dockerfile, Container Deployment</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 85%;"></div></div>
+          </div>
+
+          <div class="skill-card glass-card" data-category="devops">
+            <div class="skill-head">
+              <div class="skill-icon-wrap linux-color">🐧</div>
+              <div class="skill-info">
+                <span class="skill-name">Linux &amp; Shell</span>
+                <span class="skill-level">Command Line, Environment Config, File Systems</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 86%;"></div></div>
+          </div>
+
+          <div class="skill-card glass-card" data-category="devops">
+            <div class="skill-head">
+              <div class="skill-icon-wrap git-color">🐙</div>
+              <div class="skill-info">
+                <span class="skill-name">Git, GitHub &amp; Jira</span>
+                <span class="skill-level">Branching Models, PR Reviews, Sprint Task Tracking</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 92%;"></div></div>
+          </div>
+
+          <div class="skill-card glass-card" data-category="devops">
+            <div class="skill-head">
+              <div class="skill-icon-wrap postman-color">🚀</div>
+              <div class="skill-info">
+                <span class="skill-name">Postman, Maven &amp; Render</span>
+                <span class="skill-level">Automated API Testing, Build Lifecycle, Cloud Hosting</span>
+              </div>
+            </div>
+            <div class="skill-progress-bar"><div class="fill" style="width: 90%;"></div></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SYSTEM ARCHITECTURE VISUALIZER ==================== -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>Enterprise System Blueprint</span>
+          </div>
+          <h2 class="section-title">End-to-End <span>Application Architecture</span></h2>
+          <p class="section-sub">Click any node below to inspect how I architect security, validation, and data persistence.</p>
+        </div>
+
+        <div class="arch-container glass-card">
+          <!-- Flow Pipeline -->
+          <div class="arch-flow">
+            <!-- Node 1 -->
+            <div class="arch-node active" data-layer="client">
+              <div class="node-icon">💻</div>
+              <div class="node-title">Client Layer</div>
+              <div class="node-sub">React.js, Vite &amp; CSS Grid</div>
+              <div class="node-pulse"></div>
+            </div>
+
+            <div class="arch-connector">
+              <span class="arrow-dot"></span>
+              <span class="connector-label">HTTPS / Axios</span>
+            </div>
+
+            <!-- Node 2 -->
+            <div class="arch-node" data-layer="security">
+              <div class="node-icon">🛡️</div>
+              <div class="node-title">Spring Security</div>
+              <div class="node-sub">Stateless JWT &amp; 5-Tier RBAC</div>
+              <div class="node-pulse"></div>
+            </div>
+
+            <div class="arch-connector">
+              <span class="arrow-dot"></span>
+              <span class="connector-label">Token Verified</span>
+            </div>
+
+            <!-- Node 3 -->
+            <div class="arch-node" data-layer="controller">
+              <div class="node-icon">⚡</div>
+              <div class="node-title">REST Controllers</div>
+              <div class="node-sub">DTO Validation &amp; Endpoints</div>
+              <div class="node-pulse"></div>
+            </div>
+
+            <div class="arch-connector">
+              <span class="arrow-dot"></span>
+              <span class="connector-label">Service Call</span>
+            </div>
+
+            <!-- Node 4 -->
+            <div class="arch-node" data-layer="service">
+              <div class="node-icon">⚙️</div>
+              <div class="node-title">Business Services</div>
+              <div class="node-sub">Service Logic &amp; DTOs</div>
+              <div class="node-pulse"></div>
+            </div>
+
+            <div class="arch-connector">
+              <span class="arrow-dot"></span>
+              <span class="connector-label">JPA / SQL</span>
+            </div>
+
+            <!-- Node 5 -->
+            <div class="arch-node" data-layer="database">
+              <div class="node-icon">🐬</div>
+              <div class="node-title">Database &amp; Cloud</div>
+              <div class="node-sub">MySQL / Aiven / Docker</div>
+              <div class="node-pulse"></div>
+            </div>
+          </div>
+
+          <!-- Details Panel -->
+          <div class="arch-details-card" id="arch-details-panel">
+            <div class="details-header">
+              <span class="details-badge" id="arch-badge">LAYER 01</span>
+              <h3 class="details-title" id="arch-title">Client-Side Architecture (React.js, Vite &amp; CSS Grid)</h3>
+            </div>
+            <p class="details-desc" id="arch-desc">
+              I build component-driven frontends with React.js and Vite using modular functional components, customized hooks, and Axios interceptors for seamless JWT token attachment and auto-refresh mechanisms. Engineered with CSS Grid for flawless responsiveness across devices.
+            </p>
+            <div class="details-specs" id="arch-specs">
+              <span class="spec-chip">Axios Interceptors</span>
+              <span class="spec-chip">JWT Token Guard</span>
+              <span class="spec-chip">CSS Grid / Flexbox</span>
+              <span class="spec-chip">Error Boundaries</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED PROJECTS SECTION ==================== -->
+    <section class="section section-dark" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>Production Projects</span>
+          </div>
+          <h2 class="section-title">Featured <span>Full-Stack Applications</span></h2>
+          <p class="section-sub">Production-grade systems with live URLs, GitHub repositories, and architectural breakdowns.</p>
+        </div>
+
+        <!-- Project Filter Buttons -->
+        <div class="filter-bar">
+          <button class="proj-filter active" data-pfilter="all">All Projects</button>
+          <button class="proj-filter" data-pfilter="municipal">Civic Tech &amp; Analytics</button>
+          <button class="proj-filter" data-pfilter="defense">Defense &amp; Logistics</button>
+          <button class="proj-filter" data-pfilter="security">Security &amp; Cloud</button>
+          <button class="proj-filter" data-pfilter="backend">Backend &amp; Volunteer</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid">
+
+          <!-- PROJECT 1: CivicPulse Nexus (Infosys Project) -->
+          <article class="project-card glass-card" data-type="municipal" id="proj-civicpulse">
+            <div class="project-header">
+              <div class="project-num">01 / INFOSYS VIRTUAL INTERNSHIP</div>
+              <a href="https://civicpulse-portal.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-live-badge" title="Launch CivicPulse Portal">
+                <span class="live-pulse-dot"></span>
+                <span>Live on Render ↗</span>
+              </a>
+            </div>
+            
+            <h3 class="project-title">CivicPulse Nexus: Municipal Governance &amp; Analytics Platform</h3>
+            <p class="project-tagline">
+              Full-stack municipal platform digitizing public service delivery and citizen grievance tracking across city wards, deployed with Docker on Render and Aiven MySQL.
+            </p>
+
+            <div class="project-tech-tags">
+              <span class="tag highlight-tag">Spring Boot</span>
+              <span class="tag">Spring Security</span>
+              <span class="tag">JWT</span>
+              <span class="tag">Spring Data JPA</span>
+              <span class="tag">React</span>
+              <span class="tag">Vite</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Render</span>
+            </div>
+
+            <div class="project-bullet-points">
+              <div class="p-bullet">
+                <span class="b-icon">🏛️</span>
+                <span><strong>5-Tier Role-Based Access Control:</strong> Engineered 5 unique role-guarded portals (Municipal Admin, Department Head, Compliance Auditor, Field Officer, Citizen) with stateless JWT in Spring Boot.</span>
+              </div>
+              <div class="p-bullet">
+                <span class="b-icon">📊</span>
+                <span><strong>SLA &amp; MTTR Performance Benchmarking:</strong> Supported SLA &amp; MTTR measurements with a 94% benchmark, executive dashboards, and a public docket tracking portal for citizens.</span>
+              </div>
+              <div class="p-bullet">
+                <span class="b-icon">⚡</span>
+                <span><strong>Containerized Cloud Deployment:</strong> Deployed containerized via Docker on Render with managed Aiven Cloud MySQL and optimized database connection pooling.</span>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <button class="btn-toggle-points" aria-expanded="false" title="Toggle technical highlights">
+                <span class="toggle-text">Highlights</span>
+                <svg class="toggle-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="project-footer-actions">
+                <a href="https://github.com/sudhirkr2003/civicpulse-municipal-platform" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" title="GitHub Repository">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button class="btn btn-sm btn-ghost open-modal-btn" data-modal="modal-civicpulse">
+                  <span>Architecture</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: Military Asset Management System (MAMS) -->
+          <article class="project-card glass-card" data-type="defense" id="proj-mams">
+            <div class="project-header">
+              <div class="project-num">02 / DEFENSE LOGISTICS LIVE</div>
+              <a href="https://mams-frontend-wwlq.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-live-badge" title="Launch MAMS Defense System">
+                <span class="live-pulse-dot"></span>
+                <span>Live on Render ↗</span>
+              </a>
+            </div>
+            
+            <h3 class="project-title">Military Asset Management System (MAMS)</h3>
+            <p class="project-tagline">
+              Defense logistics, procurement ledger, and armory tracking platform enforcing military role-based access control, chain-of-custody verification, and equipment audit trails.
+            </p>
+
+            <div class="project-tech-tags">
+              <span class="tag highlight-tag">Java</span>
+              <span class="tag">Spring Boot</span>
+              <span class="tag">Spring Security</span>
+              <span class="tag">JWT</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">React.js</span>
+              <span class="tag">Vite</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Render</span>
+            </div>
+
+            <div class="project-bullet-points">
+              <div class="p-bullet">
+                <span class="b-icon">🎖️</span>
+                <span><strong>Defense Logistics &amp; Armory Tracking:</strong> End-to-end defense asset cataloging tracking arms, ammunition, tactical gear, and fleet logistics across military bases.</span>
+              </div>
+              <div class="p-bullet">
+                <span class="b-icon">🛡️</span>
+                <span><strong>Chain of Custody &amp; RBAC:</strong> Granular multi-tier clearance authorization (Base Commander, Logistics Officer, Armory Custodian) with tamper-evident movement logging.</span>
+              </div>
+              <div class="p-bullet">
+                <span class="b-icon">⚡</span>
+                <span><strong>Procurement Lifecycle &amp; Maintenance:</strong> Automated requisition approvals, defect tracking, and preventative servicing schedules deployed live on Render with MySQL.</span>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <button class="btn-toggle-points" aria-expanded="false" title="Toggle technical highlights">
+                <span class="toggle-text">Highlights</span>
+                <svg class="toggle-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="project-footer-actions">
+                <a href="https://github.com/sudhirkr2003/military-asset-management-system" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" title="GitHub Repository">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button class="btn btn-sm btn-ghost open-modal-btn" data-modal="modal-mams">
+                  <span>Architecture</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: SecureShare -->
+          <article class="project-card glass-card" data-type="security" id="proj-secureshare">
+            <div class="project-header">
+              <div class="project-num">03 / FULL STACK LIVE</div>
+              <a href="https://secure-file-sharing-frontend-uj9g.onrender.com" target="_blank" rel="noopener noreferrer" class="project-live-badge" title="Launch SecureShare">
+                <span class="live-pulse-dot"></span>
+                <span>Live on Render ↗</span>
+              </a>
+            </div>
+            
+            <h3 class="project-title">SecureShare: Secure File Sharing Platform</h3>
+            <p class="project-tagline">
+              Zero-knowledge file-sharing platform featuring public Quick Share links and access-controlled Secure Share, built with React.js, Spring Boot, and MySQL.
+            </p>
+
+            <div class="project-tech-tags">
+              <span class="tag highlight-tag">React.js</span>
+              <span class="tag">Java</span>
+              <span class="tag">Spring Boot</span>
+              <span class="tag">Spring Security</span>
+              <span class="tag">JWT</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Hibernate</span>
+              <span class="tag">Maven</span>
+            </div>
+
+            <div class="project-bullet-points">
+              <div class="p-bullet">
+                <span class="b-icon">🔒</span>
+                <span><strong>Dual Sharing Modes:</strong> Public Quick Share links with token hashes + email-based authorization allowing file owners to restrict access to authorized emails.</span>
+              </div>
+              <div class="p-bullet">
+                <span class="b-icon">⚡</span>
+                <span><strong>Quadruple Server-Side Check:</strong> Single download endpoint executing four server-side checks on each request: share type, expiry date, revocation status, and download limit.</span>
+              </div>
+              <div class="p-bullet">
+                <span class="b-icon">🛡️</span>
+                <span><strong>Spring Security &amp; JWT:</strong> All sensitive operations protected via stateless token authentication and encrypted storage references.</span>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <button class="btn-toggle-points" aria-expanded="false" title="Toggle technical highlights">
+                <span class="toggle-text">Highlights</span>
+                <svg class="toggle-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="project-footer-actions">
+                <a href="https://github.com/sudhirkr2003/secure-file-sharing" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" title="GitHub Source">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button class="btn btn-sm btn-ghost open-modal-btn" data-modal="modal-secureshare">
+                  <span>Architecture</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4: NGO Volunteer Collaboration Portal -->
+          <article class="project-card glass-card" data-type="backend" id="proj-ngo">
+            <div class="project-header">
+              <div class="project-num">04 / SOCIAL IMPACT</div>
+              <a href="https://github.com/sudhirkr2003/ngo-volunteer-portal" target="_blank" rel="noopener noreferrer" class="project-live-badge code-badge" title="View Source on GitHub">
+                <span>View on GitHub ↗</span>
+              </a>
+            </div>
+            
+            <h3 class="project-title">NGO Volunteer Collaboration Portal</h3>
+            <p class="project-tagline">
+              Volunteer management web application utilizing Spring Boot REST APIs, Hibernate, and MySQL with secure JWT authentication and Role-Based Access Control.
+            </p>
+
+            <div class="project-tech-tags">
+              <span class="tag highlight-tag">Java</span>
+              <span class="tag">Spring Boot</span>
+              <span class="tag">Hibernate</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Spring Security</span>
+              <span class="tag">JWT</span>
+              <span class="tag">Maven</span>
+            </div>
+
+            <div class="project-bullet-points">
+              <div class="p-bullet">
+                <span class="b-icon">🤝</span>
+                <span><strong>Multi-Role Access Control:</strong> Addressed access control requirements by implementing Spring Security and JWT-based authentication with role-based access for diverse user roles.</span>
+              </div>
+              <div class="p-bullet">
+                <span class="b-icon">⚡</span>
+                <span><strong>Database Performance Optimization:</strong> Improved database efficiency through schema normalization and Hibernate ORM, optimizing query execution and boosting overall stability.</span>
+              </div>
+              <div class="p-bullet">
+                <span class="b-icon">📦</span>
+                <span><strong>RESTful Services:</strong> Built clean decoupled service layers handling registrations, scheduling, and initiative tracking.</span>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <button class="btn-toggle-points" aria-expanded="false" title="Toggle technical highlights">
+                <span class="toggle-text">Highlights</span>
+                <svg class="toggle-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="project-footer-actions">
+                <a href="https://github.com/sudhirkr2003/ngo-volunteer-portal" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" title="GitHub Repository">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button class="btn btn-sm btn-ghost open-modal-btn" data-modal="modal-ngo">
+                  <span>Architecture</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE TIMELINE ==================== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>Internship Track Record</span>
+          </div>
+          <h2 class="section-title">Professional <span>Work Experience</span></h2>
+          <p class="section-sub">Two competitive internships focused on enterprise Java backend and civic software engineering.</p>
+        </div>
+
+        <div class="timeline-container">
+          <div class="timeline-track"></div>
+
+          <!-- Experience 2: Infosys Springboard (Most Recent) -->
+          <div class="timeline-item">
+            <div class="timeline-node" title="Infosys Springboard">
+              <span class="node-emoji">🏢</span>
+            </div>
+
+            <div class="timeline-card glass-card">
+              <div class="timeline-card-header">
+                <div>
+                  <div class="role-title-row">
+                    <h3 class="role-title">Software Engineering Intern</h3>
+                    <span class="verified-pill">✓ Verified Internship</span>
+                  </div>
+                  <div class="company-badge">
+                    <span class="company-name">Infosys Springboard</span>
+                    <span class="company-loc">· Virtual Internship 7.0 (Remote)</span>
+                  </div>
+                </div>
+                <div class="duration-badge">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>Aug 2026 – Oct 2026</span>
+                </div>
+              </div>
+
+              <div class="exp-tags-row">
+                <span class="exp-tag">🏛️ CivicPulse Nexus Flagship</span>
+                <span class="exp-tag">🛡️ 5-Tier RBAC &amp; JWT</span>
+                <span class="exp-tag">🐳 Docker on Render</span>
+                <span class="exp-tag">⚡ 94% SLA Benchmark</span>
+              </div>
+
+              <p class="timeline-summary">
+                Completed an intensive 8-week project-based virtual internship engineered around enterprise software development best practices, distributed microservice concepts, and agile execution.
+              </p>
+
+              <ul class="timeline-bullets">
+                <li>
+                  <strong>CivicPulse Nexus Architecture:</strong> Architected and developed a full-stack municipal governance and grievance redressal platform supporting five distinct user roles (Admin, Dept Head, Auditor, Officer, Citizen).
+                </li>
+                <li>
+                  <strong>Enterprise Backend REST API &amp; RBAC:</strong> Engineered Spring Boot REST APIs with comprehensive 5-tier role-based access control secured using stateless JWT authentication.
+                </li>
+                <li>
+                  <strong>Resolution Velocity &amp; SLA Tracking:</strong> Implemented automated escalation mechanisms achieving a 94% SLA benchmark with real-time administrative oversight dashboards.
+                </li>
+                <li>
+                  <strong>Cloud &amp; Containerized Deployment:</strong> Integrated React.js frontend interfaces with backend services and deployed containerized micro-modules using Docker on Render and Aiven MySQL.
+                </li>
+              </ul>
+
+              <div class="timeline-tech-stack">
+                <span class="t-pill">Spring Boot 3</span>
+                <span class="t-pill">Spring Security</span>
+                <span class="t-pill">Stateless JWT</span>
+                <span class="t-pill">Spring Data JPA</span>
+                <span class="t-pill">Docker</span>
+                <span class="t-pill">React.js</span>
+                <span class="t-pill">Aiven MySQL</span>
+                <span class="t-pill">Render</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 1: KodNest Technology -->
+          <div class="timeline-item">
+            <div class="timeline-node" title="KodNest Technology">
+              <span class="node-emoji">💼</span>
+            </div>
+
+            <div class="timeline-card glass-card">
+              <div class="timeline-card-header">
+                <div>
+                  <div class="role-title-row">
+                    <h3 class="role-title">Full Stack Web Development Intern</h3>
+                    <span class="verified-pill">✓ Certified Program</span>
+                  </div>
+                  <div class="company-badge">
+                    <span class="company-name">KodNest Technology</span>
+                    <span class="company-loc">· Bangalore, Karnataka, India</span>
+                  </div>
+                </div>
+                <div class="duration-badge">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>Aug 2025 – May 2026 (9 Months)</span>
+                </div>
+              </div>
+
+              <div class="exp-tags-row">
+                <span class="exp-tag">📜 Full Stack Java Certified</span>
+                <span class="exp-tag">☕ Spring Boot &amp; REST APIs</span>
+                <span class="exp-tag">🗄️ MySQL &amp; Hibernate JPA</span>
+                <span class="exp-tag">⚛️ React.js &amp; CSS Grid</span>
+              </div>
+
+              <p class="timeline-summary">
+                Underwent 9 months of rigorous full-stack development training and project engineering, building scalable RESTful backend systems and relational database architectures.
+              </p>
+
+              <ul class="timeline-bullets">
+                <li>
+                  <strong>REST API &amp; Backend Engineering:</strong> Developed enterprise REST APIs in Java, Spring Boot, and Hibernate as part of hands-on full-stack development training, executing normalized MySQL schemas and optimized queries.
+                </li>
+                <li>
+                  <strong>Authentication &amp; Endpoint Protection:</strong> Implemented JWT authentication, password hashing, and role-based authorization for securing API endpoints using Spring Security.
+                </li>
+                <li>
+                  <strong>Modern Responsive Frontend:</strong> Built responsive user interfaces using React.js, modern CSS, and CSS Grid, seamlessly binding them with backend REST APIs.
+                </li>
+                <li>
+                  <strong>Agile Workflows &amp; Peer Reviews:</strong> Actively participated in collaborative peer code reviews, Git branching workflows, and debugging sessions.
+                </li>
+                <li>
+                  <strong>Credential Achievement:</strong> Awarded official <em>Full Stack Java Developer Certification</em> upon high-grade milestone completion.
+                </li>
+              </ul>
+
+              <div class="timeline-tech-stack">
+                <span class="t-pill">Java</span>
+                <span class="t-pill">Spring Boot</span>
+                <span class="t-pill">Hibernate (JPA)</span>
+                <span class="t-pill">MySQL</span>
+                <span class="t-pill">Spring Security</span>
+                <span class="t-pill">JWT</span>
+                <span class="t-pill">RESTful APIs</span>
+                <span class="t-pill">React.js</span>
+                <span class="t-pill">CSS Grid</span>
+                <span class="t-pill">Maven</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION & CERTIFICATIONS ==================== -->
+    <section class="section section-dark" id="education">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>Education &amp; Credentials</span>
+          </div>
+          <h2 class="section-title">Academic Foundation &amp; <span>Certifications</span></h2>
+          <p class="section-sub">Formal computer science degree coupled with verified industry certifications.</p>
+        </div>
+
+        <div class="edu-grid">
+          <!-- Degree Card -->
+          <div class="degree-card glass-card">
+            <div class="degree-top">
+              <div class="edu-icon">🎓</div>
+              <div class="degree-meta">
+                <h3 class="degree-title">Bachelor of Technology (B.Tech)</h3>
+                <div class="degree-spec">Computer Science &amp; Engineering</div>
+                <div class="degree-college">Technocrats Institute of Technology &amp; Science, Bhopal</div>
+              </div>
+            </div>
+
+            <div class="edu-metrics">
+              <div class="edu-pill highlight">CGPA: 7.74 / 10.0</div>
+              <div class="edu-pill">2021 – 2025</div>
+              <div class="edu-pill">First Class</div>
+            </div>
+
+            <div class="edu-coursework">
+              <h4 class="cw-title">Core Computer Science &amp; Engineering Disciplines:</h4>
+              <div class="cw-chips">
+                <span class="cw-chip">Data Structures &amp; Algorithms</span>
+                <span class="cw-chip">Object-Oriented Programming (OOP)</span>
+                <span class="cw-chip">Multithreading &amp; Concurrency</span>
+                <span class="cw-chip">Collections Framework</span>
+                <span class="cw-chip">Exception Handling</span>
+                <span class="cw-chip">Database Management Systems (RDBMS)</span>
+                <span class="cw-chip">Operating Systems &amp; Linux</span>
+                <span class="cw-chip">Computer Networks</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certifications Card -->
+          <div class="cert-card-wrap glass-card">
+            <h3 class="cert-title">Verified Industry Certifications</h3>
+            
+            <div class="cert-list">
+              <!-- Cert 1 -->
+              <div class="cert-item">
+                <div class="cert-ico">☕</div>
+                <div class="cert-info">
+                  <div class="cert-name">Full Stack Java Development</div>
+                  <div class="cert-issuer">KodNest Technology</div>
+                  <div class="cert-details">Core Java, Spring Boot, Hibernate, MySQL, REST APIs, React</div>
+                </div>
+                <span class="cert-status-badge">✓ Verified</span>
+              </div>
+
+              <!-- Cert 2 -->
+              <div class="cert-item">
+                <div class="cert-ico">📜</div>
+                <div class="cert-info">
+                  <div class="cert-name">Java Programming Fundamentals</div>
+                  <div class="cert-issuer">Infosys Springboard</div>
+                  <div class="cert-details">OOP Principles, Exception Handling, Collections, Java Core</div>
+                </div>
+                <span class="cert-status-badge">✓ Verified</span>
+              </div>
+
+              <!-- Cert 3 -->
+              <div class="cert-item">
+                <div class="cert-ico">⚡</div>
+                <div class="cert-info">
+                  <div class="cert-name">Data Structures and Algorithms using Java</div>
+                  <div class="cert-issuer">Infosys Springboard</div>
+                  <div class="cert-details">Algorithm Complexity, Sorting, Searching, Dynamic Data Structures</div>
+                </div>
+                <span class="cert-status-badge">✓ Verified</span>
+              </div>
+            </div>
+
+            <!-- Recruiter Quick Summary -->
+            <div class="ats-box">
+              <div class="ats-title">⚡ Recruiter Quick Check (ATS Ready):</div>
+              <p class="ats-text">
+                Primary Stack: <strong>Java, Spring Boot, MySQL, Spring Security, JWT, React.js, Docker</strong><br/>
+                Availability: <strong>Immediate / Notice Period: 0 Days</strong><br/>
+                Locations: <strong>Bangalore, India (Open to Relocate PAN India &amp; Remote)</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>Connect &amp; Collaborate</span>
+          </div>
+          <h2 class="section-title">Get In <span>Touch</span></h2>
+          <p class="section-sub">Have an opportunity, questions about my projects, or looking for an immediate joiner? Reach out below.</p>
+        </div>
+
+        <div class="contact-box glass-card">
+          <!-- Left Info Column -->
+          <div class="contact-left-col">
+            <h3 class="contact-col-title">Let's Discuss Opportunities</h3>
+            <p class="contact-col-desc">
+              I am actively interviewing for <strong>Software Engineer</strong>, <strong>Java Full Stack Developer</strong>, and <strong>Backend Developer</strong> roles across PAN India &amp; Remote.
+            </p>
+
+            <div class="contact-channels">
+              <div class="channel-card">
+                <div class="ch-icon">📧</div>
+                <div class="ch-info">
+                  <span class="ch-label">Email Address</span>
+                  <a href="mailto:sudhirkumar7762020308@gmail.com" class="ch-val">sudhirkumar7762020308@gmail.com</a>
+                </div>
+                <button class="ch-copy copy-btn" data-copy="sudhirkumar7762020308@gmail.com" title="Copy Email">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+
+              <div class="channel-card">
+                <div class="ch-icon">📞</div>
+                <div class="ch-info">
+                  <span class="ch-label">Phone &amp; WhatsApp</span>
+                  <a href="tel:+917762020308" class="ch-val">+91 77620 20308</a>
+                </div>
+                <button class="ch-copy copy-btn" data-copy="+917762020308" title="Copy Phone">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+
+              <div class="channel-card">
+                <div class="ch-icon">📍</div>
+                <div class="ch-info">
+                  <span class="ch-label">Current Location</span>
+                  <span class="ch-val">Bangalore, India (Open to Relocate PAN India)</span>
+                </div>
+              </div>
+
+              <div class="channel-card">
+                <div class="ch-icon">💼</div>
+                <div class="ch-info">
+                  <span class="ch-label">LinkedIn Profile</span>
+                  <a href="https://www.linkedin.com/in/sudhir-kumar-dev" target="_blank" rel="noopener noreferrer" class="ch-val">linkedin.com/in/sudhir-kumar-dev</a>
+                </div>
+              </div>
+
+              <div class="channel-card">
+                <div class="ch-icon">🐙</div>
+                <div class="ch-info">
+                  <span class="ch-label">GitHub Profile</span>
+                  <a href="https://github.com/sudhirkr2003" target="_blank" rel="noopener noreferrer" class="ch-val">github.com/sudhirkr2003</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Form Column -->
+          <div class="contact-right-col">
+            <h3 class="contact-col-title">Send a Direct Message</h3>
+            <p class="contact-col-desc">Fill out this quick form — I typically respond within 24 hours.</p>
+
+            <form id="contact-form" class="c-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="f-name">Your Name <span class="required">*</span></label>
+                  <input type="text" id="f-name" class="form-input" placeholder="e.g. John Doe" required />
+                </div>
+                <div class="form-group">
+                  <label for="f-email">Your Email <span class="required">*</span></label>
+                  <input type="email" id="f-email" class="form-input" placeholder="e.g. recruiter@company.com" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="f-subject">Subject / Inquiry Type <span class="required">*</span></label>
+                  <select id="f-subject" class="form-select" required>
+                    <option value="" disabled selected>Select an option...</option>
+                    <option value="Job Opportunity – Software Engineer">Job Opportunity – Software Engineer</option>
+                    <option value="Job Opportunity – Java Full Stack Developer">Job Opportunity – Java Full Stack Developer</option>
+                    <option value="Job Opportunity – Backend Developer (Spring Boot)">Job Opportunity – Backend Developer (Spring Boot)</option>
+                    <option value="Technical Interview Invitation">Technical Interview Invitation</option>
+                    <option value="Project Collaboration">Project Collaboration</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="f-company">Company / Organization</label>
+                  <input type="text" id="f-company" class="form-input" placeholder="e.g. Company Name" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="f-message">Your Message <span class="required">*</span></label>
+                <textarea id="f-message" class="form-textarea" rows="5" placeholder="Tell me about the role, technical requirements, or schedule a conversation..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">
+                <span id="btn-text">Send Message Now</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+
+              <div class="form-alert success hidden" id="form-success">
+                ✅ Your email application has opened with your message pre-filled. You can also reach me directly at <strong>sudhirkumar7762020308@gmail.com</strong>!
+              </div>
+
+              <div class="form-alert error hidden" id="form-error">
+                ❌ Please complete all required fields with valid details.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <a href="#hero" class="footer-logo">
+          <span>&lt;Sudhir.dev /&gt;</span>
+        </a>
+        <p class="footer-tagline">
+          Software Engineer · Two Internships · Java, Spring Boot, MySQL, Docker &amp; React.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="https://github.com/sudhirkr2003" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/sudhir-kumar-dev" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="copy-text">
+          &copy; <span id="current-year">2026</span> Sudhir Kumar · Bangalore, India.
+        </div>
+        <div class="keyboard-hints">
+          <span class="kbd-chip">Press <strong>T</strong> for Terminal</span>
+          <span class="kbd-chip">Press <strong>R</strong> for Resume</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BACK TO TOP BUTTON ==================== -->
+  <button id="back-to-top" class="back-to-top" title="Back to top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ==================== RESUME MODAL (1-PAGE ATS REAL RESUME) ==================== -->
+  <div class="modal-overlay" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="modal-card resume-card">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="resume-modal-title">Sudhir Kumar — Verified Resume</h3>
+          <span class="modal-sub">📄 Standard 1-Page ATS Printable Format · Bangalore (Open to Relocate PAN India &amp; Remote)</span>
+        </div>
+        <div class="modal-header-actions">
+          <a href="https://drive.google.com/file/d/1osNqcXY--9snP4VKSPOhb7WW_usSsaVd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" title="Open Official Resume on Google Drive">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>Open Google Drive</span>
+          </a>
+          <button class="modal-close-btn" id="resume-close-btn" aria-label="Close modal">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-body resume-body">
+        <div class="resume-sheet" id="resume-sheet">
+          <div class="resume-preview-header">
+            <div class="r-profile">
+              <h4 class="r-name">SUDHIR KUMAR</h4>
+              <p class="r-contact">Bangalore, India (Open to Relocate PAN India &amp; Remote) | +91-7762020308 | <a href="mailto:sudhirkumar7762020308@gmail.com">sudhirkumar7762020308@gmail.com</a></p>
+              <p class="r-links">
+                <a href="https://github.com/sudhirkr2003" target="_blank" rel="noopener noreferrer">github.com/sudhirkr2003</a> | 
+                <a href="https://www.linkedin.com/in/sudhir-kumar-dev" target="_blank" rel="noopener noreferrer">linkedin.com/in/sudhir-kumar-dev</a> | 
+                <a href="https://sudhirkr2003.github.io/portfolio" target="_blank" rel="noopener noreferrer">sudhirkr2003.github.io/portfolio</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="resume-section-block">
+            <h5 class="r-section-title">PROFILE SUMMARY</h5>
+            <p>
+              Software engineer (B.Tech CSE, 2025). Completed two internships and worked on three end-to-end full-stack projects. Developed REST APIs using Spring Boot, Hibernate and MySQL and secured them using JWT and role-based access control. Designed and implemented a 5-role permission system for a live municipal web application. Strong fundamentals in Java, OOP, multithreading, data structures and algorithms. Experienced with Linux, Git, Jira, Maven and Agile teams.
+            </p>
+          </div>
+
+          <div class="resume-section-block">
+            <h5 class="r-section-title">TECHNICAL SKILLS</h5>
+            <p class="r-skills-list">
+              <strong>Programming Languages:</strong> Java, Python<br/>
+              <strong>Core Computer Science:</strong> Data Structures &amp; Algorithms, OOP, Multithreading, Collections Framework, Exception Handling, RDBMS<br/>
+              <strong>Backend:</strong> Spring Boot, Spring Security, Spring Data JPA, Hibernate, JDBC, RESTful APIs, JWT, MVC Architecture<br/>
+              <strong>Database &amp; SQL:</strong> MySQL, SQL<br/>
+              <strong>Frontend:</strong> React.js, Vite, HTML5, CSS3, JavaScript<br/>
+              <strong>Tools &amp; Practices:</strong> Linux, Jira, Git, GitHub, Maven, Docker, Postman, Render, Aiven, Code Reviews, Agile
+            </p>
+          </div>
+
+          <div class="resume-section-block">
+            <h5 class="r-section-title">EXPERIENCE</h5>
+            <div class="r-job">
+              <div class="r-job-head">
+                <strong>Full Stack Web Development Intern – KodNest Technology, Bangalore</strong>
+                <span class="r-date">Aug 2025 – May 2026</span>
+              </div>
+              <ul>
+                <li>Developed REST APIs in Java, Spring Boot and Hibernate as part of 9-month full-stack development, utilizing MySQL database schemas and queries.</li>
+                <li>Implemented JWT authentication and role-based authorization for securing API endpoints using Spring Security.</li>
+                <li>Built responsive frontend interfaces using React.js, CSS, and CSS Grid, and connected them with backend REST APIs.</li>
+              </ul>
+            </div>
+            <div class="r-job">
+              <div class="r-job-head">
+                <strong>Virtual Intern – Infosys Springboard Virtual Internship 7.0 (Remote)</strong>
+                <span class="r-date">Aug 2026 – Oct 2026</span>
+              </div>
+              <ul>
+                <li>Successfully completed an immersive 8-week project-based virtual internship focused on software engineering standards and agile development.</li>
+                <li>Developed CivicPulse Nexus, a civic governance platform, contributing to backend API development, role-based access control implementation, and full-stack integration.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="resume-section-block">
+            <h5 class="r-section-title">KEY PROJECTS</h5>
+            <div class="r-job">
+              <div class="r-job-head">
+                <strong>CivicPulse Nexus: Municipal Governance &amp; Analytics Platform [<a href="https://civicpulse-nexus.onrender.com" target="_blank">Live</a> | <a href="https://github.com/sudhirkr2003/CivicPulse-Nexus" target="_blank">GitHub</a>]</strong>
+                <span class="r-date">2026</span>
+              </div>
+              <div class="r-tech-stack">Spring Boot, Spring Security, JWT, Spring Data JPA, React, Vite, MySQL, Docker</div>
+              <ul>
+                <li>Developed a full-stack municipal platform digitizing public services and citizen grievances, deployed with Docker on Render and Aiven MySQL.</li>
+                <li>Engineered a 5-tier role-based access control system with 5 unique portals (Admin, Dept Head, Compliance Auditor, Field Officer, Citizen) with Spring Security and stateless JWT.</li>
+                <li>Supported SLA and MTTR tracking with a 94% benchmark, executive dashboards, and a public docket tracking portal.</li>
+              </ul>
+            </div>
+
+            <div class="r-job">
+              <div class="r-job-head">
+                <strong>SecureShare: Secure File Sharing Platform [<a href="https://secureshare-frontend.onrender.com" target="_blank">Live</a> | <a href="https://github.com/sudhirkr2003/secureshare" target="_blank">GitHub</a>]</strong>
+                <span class="r-date">2025</span>
+              </div>
+              <div class="r-tech-stack">React.js, Java, Spring Boot, Spring Security, JWT, MySQL, Hibernate, Maven</div>
+              <ul>
+                <li>Built a secure file-sharing platform with 2 sharing options: public Quick Share links and access-controlled Secure Share.</li>
+                <li>Implemented email-based authorization and JWT authentication using Spring Security, restricting access to authorized emails.</li>
+                <li>Developed a single download endpoint performing 4 server-side validation checks (share type, expiry, revocation, download limit).</li>
+              </ul>
+            </div>
+
+            <div class="r-job">
+              <div class="r-job-head">
+                <strong>NGO Volunteer Collaboration Portal [<a href="https://github.com/sudhirkr2003/ngo-volunteer-portal" target="_blank">GitHub</a>]</strong>
+                <span class="r-date">2025</span>
+              </div>
+              <div class="r-tech-stack">Java, Spring Boot, Hibernate, MySQL, Spring Security, JWT, Maven</div>
+              <ul>
+                <li>Developed a volunteer management web app utilizing Spring Boot REST API, Hibernate, and MySQL with secure JWT auth and Role-Based Access Control.</li>
+                <li>Normalized database schemas with Hibernate ORM, optimizing query execution and improving system stability.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="resume-section-block">
+            <h5 class="r-section-title">EDUCATION &amp; CERTIFICATIONS</h5>
+            <div class="r-edu-cert-row">
+              <div class="r-edu">
+                <strong>B.Tech – Computer Science Engineering (2021 – 2025)</strong><br/>
+                Technocrats Institute of Technology &amp; Science, Bhopal | <strong>CGPA: 7.74/10</strong>
+              </div>
+              <div class="r-certs">
+                <strong>Certifications:</strong> Full Stack Java Development (KodNest) · Java Programming Fundamentals (Infosys Springboard) · DSA using Java (Infosys Springboard)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-footer-left">
+          <span class="page-count-badge">📄 Formatted to 1 Single Page</span>
+        </div>
+        <div class="modal-footer-right">
+          <button class="btn btn-outline" id="print-resume-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Print / Save as PDF (1 Page)</span>
+          </button>
+          <a href="https://drive.google.com/file/d/1osNqcXY--9snP4VKSPOhb7WW_usSsaVd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="direct-pdf-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>Open on Google Drive</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PROJECT DEEP-DIVE ARCHITECTURE MODALS ==================== -->
+  
+  <!-- Modal: CivicPulse Nexus -->
+  <div class="modal-overlay" id="modal-civicpulse" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">CivicPulse Nexus — Architecture &amp; 5-Tier RBAC</h3>
+          <span class="modal-sub">Infosys Springboard Virtual Internship 7.0 Flagship Project</span>
+        </div>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4>System Architecture Overview</h4>
+        <p>
+          CivicPulse Nexus is an enterprise-scale municipal platform developed during the Infosys Springboard Virtual Internship 7.0. It digitizes civic service delivery, ticket escalation, and urban metrics tracking.
+        </p>
+        <div class="modal-diagram-box">
+          <code>[React + Vite Frontend] --(JWT / Axios)--> [Spring Boot API Gateway] --> [Spring Security 5-Tier RBAC Filter] --> [Spring Data JPA] --> [Aiven Cloud MySQL / Docker]</code>
+        </div>
+        <h4>Key Technical Highlights:</h4>
+        <ul>
+          <li><strong>5-Tier Role-Based Access Control:</strong> Engineered 5 isolated application views for Municipal Admin, Department Head, Compliance Auditor, Field Officer, and Citizen.</li>
+          <li><strong>SLA &amp; MTTR Performance Engine:</strong> Programmed statistical measurement routines tracking resolution velocity against a 94% SLA benchmark with executive visualization dashboards.</li>
+          <li><strong>Containerized Cloud Deployment:</strong> Configured Dockerized builds deployed to Render, communicating securely via SSL to managed Aiven MySQL.</li>
+          <li><strong>Stateless API Optimization:</strong> Designed optimized Spring Data JPA queries with index-backed search across municipal wards.</li>
+        </ul>
+        <div class="modal-tags">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Spring Security</span>
+          <span class="tag">JWT</span>
+          <span class="tag">Spring Data JPA</span>
+          <span class="tag">Docker</span>
+          <span class="tag">React</span>
+          <span class="tag">Aiven MySQL</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="https://civicpulse-portal.onrender.com/" target="_blank" class="btn btn-primary">Open Live Portal</a>
+        <a href="https://github.com/sudhirkr2003/civicpulse-municipal-platform" target="_blank" class="btn btn-outline">GitHub Repository</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Military Asset Management System (MAMS) -->
+  <div class="modal-overlay" id="modal-mams" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">MAMS — Defense Logistics &amp; Armory Architecture</h3>
+          <span class="modal-sub">Military Asset Management, Chain of Custody &amp; Armory Tracking Platform</span>
+        </div>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4>Defense Logistics Architecture Overview</h4>
+        <p>
+          Military Asset Management System (MAMS) provides defense logistics automation, secure armory tracking, and requisition governance built with Spring Boot, Spring Security, JWT, MySQL, React, and Docker.
+        </p>
+        <div class="modal-diagram-box">
+          <code>[React + Vite Defense UI] --(HTTPS / JWT)--> [Spring Boot Gateway] --> [Military RBAC Clearance Filter] --> [Chain-of-Custody Audit Engine] --> [MySQL Enterprise Ledger]</code>
+        </div>
+        <h4>Key Technical Highlights:</h4>
+        <ul>
+          <li><strong>Military Clearance &amp; RBAC:</strong> High-security role hierarchy (Base Commander, Logistics Officer, Armory Custodian) enforcing principle of least privilege across weapon and vehicle assets.</li>
+          <li><strong>Chain of Custody Verification:</strong> Tamper-evident movement ledger recording issuing officer, recipient credentials, timestamps, and return verification.</li>
+          <li><strong>Procurement &amp; Servicing Lifecycle:</strong> Real-time asset lifecycle tracking from initial procurement and depot allocation to defect logging and scheduled preventative maintenance.</li>
+          <li><strong>Production Cloud Architecture:</strong> Fully dockerized backend and modern React frontend deployed on Render with cloud-hosted relational MySQL database.</li>
+        </ul>
+        <div class="modal-tags">
+          <span class="tag">Java</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Spring Security</span>
+          <span class="tag">JWT</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">React.js</span>
+          <span class="tag">Vite</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Render</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="https://mams-frontend-wwlq.onrender.com/" target="_blank" class="btn btn-primary">Open Live MAMS App</a>
+        <a href="https://github.com/sudhirkr2003/military-asset-management-system" target="_blank" class="btn btn-outline">GitHub Repository</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: SecureShare -->
+  <div class="modal-overlay" id="modal-secureshare" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">SecureShare — Architecture &amp; Security Protocol</h3>
+          <span class="modal-sub">Zero-Knowledge Secure File Sharing Platform</span>
+        </div>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4>Security Pipeline &amp; File Download Guard</h4>
+        <p>
+          Engineered with an end-to-end security architecture that validates sharing modes, link lifetimes, and access permissions entirely on the server side.
+        </p>
+        <div class="modal-diagram-box">
+          <code>[React Frontend] --> [Spring Boot REST API] --> [Spring Security JWT Verification] --> [Download Guard: 4-Way Validation] --> [MySQL &amp; Local/Cloud Storage]</code>
+        </div>
+        <h4>4-Way Server-Side Download Validation:</h4>
+        <ul>
+          <li><strong>1. Share Type:</strong> Validates whether request is via public Quick Share token or authenticated Secure Share.</li>
+          <li><strong>2. Expiration Date:</strong> Rejects expired download attempts server-side.</li>
+          <li><strong>3. Revocation Status:</strong> Checks live database flag in real time to enforce instant owner revocations.</li>
+          <li><strong>4. Download Limit:</strong> Atomic decrement and quota enforcement preventing unauthorized distribution.</li>
+        </ul>
+        <div class="modal-tags">
+          <span class="tag">React.js</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Spring Security</span>
+          <span class="tag">JWT</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Render</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="https://secure-file-sharing-frontend-uj9g.onrender.com" target="_blank" class="btn btn-primary">Open Live App</a>
+        <a href="https://github.com/sudhirkr2003/secure-file-sharing" target="_blank" class="btn btn-outline">GitHub Source</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: NGO -->
+  <div class="modal-overlay" id="modal-ngo" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">NGO Volunteer Platform — Architecture &amp; Database Design</h3>
+          <span class="modal-sub">Community Volunteer Management &amp; Optimization</span>
+        </div>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4>Database Normalization &amp; Performance</h4>
+        <p>
+          Normalized relational database schema using Hibernate ORM to eliminate redundant joins and speed up heavy volunteer matching queries.
+        </p>
+        <h4>Key Technical Highlights:</h4>
+        <ul>
+          <li><strong>Database Schema Normalization:</strong> Structured 3NF relational schemas, composite indexing on activity dates and volunteer IDs.</li>
+          <li><strong>Role-Based Access:</strong> Deployed Spring Security and stateless JWT token authentication for Admin, NGO Organizer, and Volunteer personas.</li>
+          <li><strong>Postman Validated:</strong> Rigorously tested endpoints for CRUD operations and registration workflows.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <a href="https://github.com/sudhirkr2003" target="_blank" class="btn btn-primary">GitHub Profile</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Master JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
